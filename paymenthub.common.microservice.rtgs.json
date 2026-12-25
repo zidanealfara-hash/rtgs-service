@@ -1,0 +1,70 @@
+{
+  "ConnectionStrings": {
+    "PaymentHubDbMsSqlDbContext": "Data Source=.;Initial Catalog=DbPaymentHub; User ID=sa;Password=p455word!;",
+    "PaymentHubDbMySqlDbContext": "Server=10.28.224.81; User ID=root; Password=P@ssw0rd; Database=DbPaymentHub;",
+    //"PaymentHubDBPostgreDbContext": "Host=10.28.224.82;Database=DbPaymentHubRtgsAlfa;Username=postgres;Password=Praweda_123;Timeout=0;MaxPoolSize=90;SearchPath=public;",
+    "PaymentHubDBPostgreDbContext": "Host=172.29.130.20;Database=DbPaymentHubRtgsAlfa;Username=postgres;Password=development@128;Timeout=0;MaxPoolSize=90;SearchPath=public;",
+    "PaymentHubDBOracleDbContext": "Data Source=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=10.28.224.153)(PORT=1521))(CONNECT_DATA=(SID=ORCL)));User Id=DbPaymentHub;Password=Interface2012;"
+  },
+  "Jwt": {
+    "Key": "Yh2k7QSu4l8CZg5p6X3Pna9L0Miy4D3Bvt0JVr87UcOj69Kqw5R2Nmf4FWs03Hdx",
+    "Issuer": "JWTAuthenticationServer",
+    "Audience": "JWTServicePostmanClient",
+    "Subject": "JWTServiceAccessToken",
+    "TokenUser": 15,
+    "TokenMinutesExpired": "1440",
+    "TokenRefreshExpiryTime": 7
+  },
+  "ApplicationConfig": {
+    "DBEngine": "postgre", // mssql|mysql|postgre|oracle
+    "SystemStatus": "2"
+  },
+  "BIC": "PDNBIDJ1",
+  "BICAccount": "525128001990",
+  "BranchCode": "0300",
+  "BICReceiver": "INDOIDJA",
+  "Database": {
+    "DatabaseHost": "172.29.130.20",
+    "DatabasePort": "5432",
+    "DatabaseUsername": "postgres",
+    "DatabasePassword": "development@128",
+    "DatabaseCommandTimeoutSeconds": 600,
+    // path linux
+    "DatabaseName": "DbPaymentHubRtgsAlfa",
+    "DatabasePgDumpPath": "/usr/pgsql-17/bin/pg_dump", // PostgreSQL client di server aplikasi
+    "DatabaseOutputPath": "/var/PaymentHUBNTB/file-backup/DbPaymentHubRtgsAlfa-{ddMMyyyy}.dmp" // output di server aplikasi
+    //----------//
+    // path local philip
+    // "DatabaseName": "DbPaymentHubRtgsAlfaPhils",
+    // "DatabasePgDumpPath": "C:\\Program Files\\PostgreSQL\\17\\bin\\pg_dump.exe",
+    // "DatabaseOutputPath": "D:\\NTB-Syariah\\Deployment\\file-backup\\DbPaymentHubRtgsAlfa-{ddMMyyyy}.dmp"
+  },
+  "UploadFile": {
+    "ReconcileCBS": {
+      "Out": {
+        "Delimiter": ",",
+        "StartOfLine": "3",
+        "EndOfLine": "Total",
+        "ValidateHeader": "RTGS Outgoing Transactions"
+      },
+      "In": {
+        "Delimiter": ",",
+        "StartOfLine": "6",
+        "EndOfLine": "Total",
+        "ValidateHeader": "RTGS Inward FT Transaction"
+      }
+    },
+    "ReconcileMS": {
+      "StartOfLine": "10",
+      "EndOfLine": "Total",
+      "ValidateHeaderLine": "2",
+      "ValidateHeader": "MEMBER STATEMENT",
+      "ValidateBankNameLine": "5",
+      "ValidateBankName": "PDNBIDJ1XXXX - PT. BPD NUSA TENGGARA BARAT SYARIAH"
+    }
+  },
+  "ProcessItemAsync": {
+    "IsRunAsync": false,
+    "ChunkSize": "100"
+  }
+}
