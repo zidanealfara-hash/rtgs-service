@@ -15,7 +15,7 @@
     "TokenRefreshExpiryTime": 7
   },
   "ApplicationConfig": {
-    "DBEngine": "postgre", // mssql|mysql|postgre|oracle
+    "DBEngine": "postgre",
     "SystemStatus": "2"
   },
   "BIC": "PDNBIDJ1",
@@ -28,16 +28,10 @@
     "DatabaseUsername": "postgres",
     "DatabasePassword": "development@128",
     "DatabaseCommandTimeoutSeconds": 600,
-    // path linux
     "DatabaseName": "DbPaymentHubRtgsAlfa",
-    "DatabasePgDumpPath": "/usr/pgsql-17/bin/pg_dump", // PostgreSQL client di server aplikasi
-    "DatabaseOutputPath": "/var/PaymentHUBNTB/file-backup/DbPaymentHubRtgsAlfa-{ddMMyyyy}.dmp" // output di server aplikasi
-    //----------//
-    // path local philip
-    // "DatabaseName": "DbPaymentHubRtgsAlfaPhils",
-    // "DatabasePgDumpPath": "C:\\Program Files\\PostgreSQL\\17\\bin\\pg_dump.exe",
-    // "DatabaseOutputPath": "D:\\NTB-Syariah\\Deployment\\file-backup\\DbPaymentHubRtgsAlfa-{ddMMyyyy}.dmp"
-  },
+    "DatabasePgDumpPath": "/usr/pgsql-17/bin/pg_dump",
+    "DatabaseOutputPath": "/var/PaymentHUBNTB/file-backup/DbPaymentHubRtgsAlfa-{ddMMyyyy}.dmp"
+    },
   "UploadFile": {
     "ReconcileCBS": {
       "Out": {
